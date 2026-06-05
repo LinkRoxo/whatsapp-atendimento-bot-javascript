@@ -1,0 +1,335 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="whatsapp-flow" name="Fluxo Atendimento Bot">
+    <mxGraphModel dx="2406" dy="994" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2500" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1" value="WhatsApp Atendimento Bot - Fluxo MVP" vertex="1">
+          <mxGeometry height="30" width="480" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-cliente" parent="1" style="swimlane;html=1;startSize=30;horizontal=0;rounded=0;strokeColor=#666666;fillColor=#f5f5f5;fontStyle=1;" value="Cliente" vertex="1">
+          <mxGeometry height="260" width="2200" x="20" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="K73bQjjMNgHf8xFcyWAC-6" edge="1" parent="lane-cliente" source="sel-atendimento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="redir">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sel-atendimento" parent="lane-cliente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Selecionar atendimento" vertex="1">
+          <mxGeometry height="55" width="170" x="490" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sel-cadastro" parent="lane-cliente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Selecionar cadastro" vertex="1">
+          <mxGeometry height="55" width="170" x="490" y="102.5" as="geometry" />
+        </mxCell>
+        <mxCell id="sel-pix" parent="lane-cliente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Selecionar pagamento PIX" vertex="1">
+          <mxGeometry height="55" width="180" x="485" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="send-image" parent="lane-cliente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Enviar imagem" vertex="1">
+          <mxGeometry height="42.5" width="90" x="1992.5" y="157.5" as="geometry" />
+        </mxCell>
+        <mxCell id="redir" parent="lane-cliente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Informar redirecionamento" vertex="1">
+          <mxGeometry height="50" width="165" x="1050" y="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-bot" parent="1" style="swimlane;html=1;startSize=30;horizontal=0;rounded=0;strokeColor=#666666;fillColor=#fcfcfc;fontStyle=1;" value="Bot" vertex="1">
+          <mxGeometry height="380" width="2200" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway-age" parent="lane-bot" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="Maior de idade?" vertex="1">
+          <mxGeometry height="68" width="100" x="1050" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="mark-human" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;div&gt;Marcar conversa&amp;nbsp;&lt;/div&gt;&lt;div&gt;como atendimento&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="105" x="1241.88" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="Apresentar menu principal" vertex="1">
+          <mxGeometry height="60" width="180" x="175" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway-opcao" parent="lane-bot" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="Opção escolhida?" vertex="1">
+          <mxGeometry height="68" width="100" x="420" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="lane-bot" source="menu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="gateway-opcao">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="invalid" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Informar opção inválida" vertex="1">
+          <mxGeometry height="50" width="155" x="740" y="173" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="lane-bot" source="gateway-opcao" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="invalid" value="Inválida">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="show-menu-again" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Reapresentar menu" vertex="1">
+          <mxGeometry height="50" width="145" x="745" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="lane-bot" source="invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="show-menu-again">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="lane-bot" source="show-menu-again" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="gateway-opcao">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="818" y="320" />
+              <mxPoint x="470" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ask-age" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Perguntar maioridade" vertex="1">
+          <mxGeometry height="50" width="160" x="940" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="lane-bot" source="ask-age" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="gateway-age">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1023" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="K73bQjjMNgHf8xFcyWAC-5" edge="1" parent="lane-bot" source="pix-inst" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="pix-proof">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pix-inst" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="Enviar instruções de pagamento" vertex="1">
+          <mxGeometry height="50" width="175" x="940" y="232.5" as="geometry" />
+        </mxCell>
+        <mxCell id="end-human" parent="lane-bot" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="&lt;div&gt;Atendimento humano&amp;nbsp;&lt;/div&gt;&lt;div&gt;solicitado&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="123.75" x="1232.5" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="lane-bot" source="mark-human" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="end-human">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="70" />
+              <mxPoint x="1300" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inst-maior" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Enviar instruções de cadastro" vertex="1">
+          <mxGeometry height="50" width="170" x="1650" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-selfie" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Solicitar selfie e dados" vertex="1">
+          <mxGeometry height="50" width="170" x="1650" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="lane-bot" source="inst-maior" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="ask-selfie">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1745" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gateway-image" parent="lane-bot" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="Imagem no momento correto?" vertex="1">
+          <mxGeometry height="68" width="105" x="1985" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="receive-image" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Receber imagem" vertex="1">
+          <mxGeometry height="50" width="145" x="1660" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="K73bQjjMNgHf8xFcyWAC-3" edge="1" parent="lane-bot" source="save-image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="end-major">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="save-image" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Salvar imagem localmente" vertex="1">
+          <mxGeometry height="50" width="155" x="1850" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="lane-bot" source="gateway-image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="receive-image" value="Sim">
+          <mxGeometry relative="1" x="0.1361" y="-17" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1910" y="92" />
+              <mxPoint x="1910" y="170" />
+              <mxPoint x="1732" y="170" />
+            </Array>
+            <mxPoint x="2037.4912280701756" y="190.00431913116108" as="sourcePoint" />
+            <mxPoint x="1805" y="237.02754385964909" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="lane-bot" source="receive-image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="save-image">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="225" />
+              <mxPoint x="1830" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end-major" parent="lane-bot" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Cadastro de maior iniciado" vertex="1">
+          <mxGeometry height="40" width="165" x="1845" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="end-pix" parent="lane-bot" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="&lt;div&gt;Instrução de&amp;nbsp;&lt;/div&gt;&lt;div&gt;PIX enviada&lt;/div&gt;" vertex="1">
+          <mxGeometry height="37.5" width="154.68" x="1170" y="326.25" as="geometry" />
+        </mxCell>
+        <mxCell id="K73bQjjMNgHf8xFcyWAC-4" edge="1" parent="lane-bot" source="pix-proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="end-pix">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pix-proof" parent="lane-bot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="Orientar envio de comprovante" vertex="1">
+          <mxGeometry height="50" width="175" x="940" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-responsavel" parent="1" style="swimlane;html=1;startSize=30;horizontal=0;rounded=0;strokeColor=#666666;fillColor=#f5f5f5;fontStyle=1;" value="Responsável legal" vertex="1">
+          <mxGeometry height="150" width="2200" x="20" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="end-minor" parent="lane-responsavel" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="&lt;div&gt;Cadastro redirecionado&amp;nbsp;&lt;/div&gt;&lt;div&gt;para responsável&lt;/div&gt;" vertex="1">
+          <mxGeometry height="27.5" width="165" x="1870" y="71.25" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="lane-responsavel" source="guide-guardian" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="guardian-assume">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1635" y="85" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="guide-guardian" parent="lane-responsavel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Orientar continuidade com responsável" vertex="1">
+          <mxGeometry height="50" width="185" x="1440" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="K73bQjjMNgHf8xFcyWAC-2" edge="1" parent="lane-responsavel" source="guardian-assume" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="end-minor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="guardian-assume" parent="lane-responsavel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Assumir cadastro" vertex="1">
+          <mxGeometry height="50" width="150" x="1655" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-sistema" parent="1" style="swimlane;html=1;startSize=30;horizontal=0;rounded=0;strokeColor=#666666;fillColor=#fcfcfc;fontStyle=1;" value="Sistema de cadastro" vertex="1">
+          <mxGeometry height="150" width="2200" x="20" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare-facial" parent="lane-sistema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="Preparar imagem para liberação facial" vertex="1">
+          <mxGeometry height="50" width="180" x="1990" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Início" vertex="1">
+          <mxGeometry height="45" width="90" x="70" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="msg-in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="Enviar mensagem" vertex="1">
+          <mxGeometry height="55" width="150" x="210" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="age-plus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Informar +18" vertex="1">
+          <mxGeometry height="55" width="140" x="1430" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="stage-wrong" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Informar etapa incorreta" vertex="1">
+          <mxGeometry height="50" width="155" x="1680" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="age-minus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Informar -18" vertex="1">
+          <mxGeometry height="50" width="130" x="1430" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="need-guardian" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Informar necessidade de responsável legal" vertex="1">
+          <mxGeometry height="50" width="205" x="1450" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="msg-in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="msg-in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="menu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="gateway-opcao" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="sel-atendimento" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="470" />
+              <mxPoint x="760" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="gateway-opcao" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="sel-cadastro" value="2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="470" />
+              <mxPoint x="730" y="202" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="sel-cadastro" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="ask-age">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1043" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="gateway-age" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="age-plus" value="Sim">
+          <mxGeometry relative="1" x="-0.2062" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1400" y="500" />
+              <mxPoint x="1400" y="133" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="age-plus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="inst-maior">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1755" y="133" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="ask-selfie" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="send-image">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1870" y="460" />
+              <mxPoint x="1870" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="gateway-image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="stage-wrong" value="Não">
+          <mxGeometry relative="1" x="0.442" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2180" y="422" />
+              <mxPoint x="2180" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="stage-wrong" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="ask-selfie">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1660" y="670" />
+              <mxPoint x="1660" y="470" />
+              <mxPoint x="1765" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="gateway-age" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="age-minus" value="Não">
+          <mxGeometry relative="1" x="-0.2807" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1495" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="age-minus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="need-guardian">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="210" />
+              <mxPoint x="1620" y="620" />
+              <mxPoint x="1553" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="need-guardian" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="guide-guardian">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" edge="1" parent="1" source="gateway-opcao" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="sel-pix" value="3">
+          <mxGeometry relative="1" x="0.2899" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="700" y="470" />
+              <mxPoint x="700" y="272" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" edge="1" parent="1" source="sel-pix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="pix-inst">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="290" />
+              <mxPoint x="1230" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="save-image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="prepare-facial">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2100" y="555" />
+            </Array>
+            <mxPoint x="2050" y="625" as="sourcePoint" />
+            <mxPoint x="2250" y="930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="redir" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="mark-human">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K73bQjjMNgHf8xFcyWAC-8" edge="1" parent="1" source="send-image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="gateway-image">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

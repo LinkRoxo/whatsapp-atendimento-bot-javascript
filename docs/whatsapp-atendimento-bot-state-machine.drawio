@@ -1,0 +1,77 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="state-machine" name="State Machine">
+    <mxGraphModel dx="2234" dy="923" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontStyle=1;" value="WhatsApp Atendimento Bot - State Machine" vertex="1">
+          <mxGeometry height="30" width="520" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Início" vertex="1">
+          <mxGeometry height="45" width="90" x="40" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="iniciado" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="INICIADO&#xa;Menu inicial enviado" vertex="1">
+          <mxGeometry height="65" width="170" x="200" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="atendimento" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="ATENDIMENTO&#xa;Redirecionado para humano" vertex="1">
+          <mxGeometry height="60" width="185" x="510" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="idade" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="IDADE&#xa;Aguardando +18 ou -18" vertex="1">
+          <mxGeometry height="60" width="185" x="510" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="pix" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="PIX&#xa;Instruções de pagamento enviadas" vertex="1">
+          <mxGeometry height="60" width="205" x="500" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="aguardando-foto" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="AGUARDANDO_FOTO&#xa;Esperando imagem do usuário" vertex="1">
+          <mxGeometry height="60" width="210" x="850" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="finalizado" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="FINALIZADO&#xa;Fluxo encerrado" vertex="1">
+          <mxGeometry height="45" width="150" x="1140" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="iniciado">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="iniciado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="atendimento" value="1">
+          <mxGeometry relative="1" x="-0.15" y="-10" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="iniciado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="idade" value="2">
+          <mxGeometry relative="1" x="-0.15" y="-10" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="202" />
+              <mxPoint x="500" y="202" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="iniciado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="pix" value="3">
+          <mxGeometry relative="1" x="-0.15" y="-10" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="idade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="aguardando-foto" value="+18">
+          <mxGeometry relative="1" x="-0.12" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="idade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="finalizado" value="-18">
+          <mxGeometry relative="1" x="-0.08" y="-12" as="geometry">
+            <Array as="points">
+              <mxPoint x="1215" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="aguardando-foto" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="finalizado" value="imagem recebida">
+          <mxGeometry relative="1" x="-0.0557" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1215" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
